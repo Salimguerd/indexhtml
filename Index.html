@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة المعدل</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+h2{
+    margin-bottom:15px;
+    color:#60a5fa;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:10px;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    background:#334155;
+    color:white;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#result{
+    margin-top:25px;
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    line-height:2;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>حاسبة المعدل الجامعي</h1>
+
+<div class="box">
+<h2>Writing + Oral</h2>
+
+<div class="grid">
+<input type="number" id="writingExam" placeholder="Writing Exam">
+<input type="number" id="writingTD" placeholder="Writing TD">
+
+<input type="number" id="oralExam" placeholder="Oral Exam">
+<input type="number" id="oralTD" placeholder="Oral TD">
+</div>
+</div>
+
+<div class="box">
+<h2>Study Skills + Reading + Digital</h2>
+
+<div class="grid">
+<input type="number" id="studyExam" placeholder="Study Skills Exam">
+<input type="number" id="studyTD" placeholder="Study Skills TD">
+
+<input type="number" id="reading" placeholder="Reading TD">
+
+<input type="number" id="digital" placeholder="Digital TD">
+</div>
+</div>
+
+<div class="box">
+<h2>Grammar + Phonetics</h2>
+
+<div class="grid">
+<input type="number" id="grammarExam" placeholder="Grammar Exam">
+<input type="number" id="grammarTD" placeholder="Grammar TD">
+
+<input type="number" id="phonExam" placeholder="Phonetics Exam">
+<input type="number" id="phonTD" placeholder="Phonetics TD">
+</div>
+</div>
+
+<div class="box">
+<h2>المواد الأخرى</h2>
+
+<div class="grid">
+
+<input type="number" id="litExam" placeholder="Literature Exam">
+<input type="number" id="litTD" placeholder="Literature TD">
+
+<input type="number" id="civExam" placeholder="Civ Exam">
+<input type="number" id="civTD" placeholder="Civ TD">
+
+<input type="number" id="fr" placeholder="Français TD">
+
+</div>
+</div>
+
+<button onclick="calculateAverage()">
+احسب المعدل
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function average(exam, td){
+    return (exam * 0.6) + (td * 0.4);
+}
+
+function calculateAverage(){
+
+    // Writing
+    let writing = average(
+        parseFloat(document.getElementById("writingExam").value || 0),
+        parseFloat(document.getElementById("writingTD").value || 0)
+    );
+
+    // Oral
+    let oral = average(
+        parseFloat(document.getElementById("oralExam").value || 0),
+        parseFloat(document.getElementById("oralTD").value || 0)
+    );
+
+    let writingOral = (writing + oral) / 2;
+
+    // Study Skills
+    let study = average(
+        parseFloat(document.getElementById("studyExam").value || 0),
+        parseFloat(document.getElementById("studyTD").value || 0)
+    );
+
+    let reading = parseFloat(document.getElementById("reading").value || 0);
+    let digital = parseFloat(document.getElementById("digital").value || 0);
+
+    let studyGroup = (study + reading + digital) / 3;
+
+    // Grammar
+    let grammar = average(
+        parseFloat(document.getElementById("grammarExam").value || 0),
+        parseFloat(document.getElementById("grammarTD").value || 0)
+    );
+
+    // Phonetics
+    let phonetics = average(
+        parseFloat(document.getElementById("phonExam").value || 0),
+        parseFloat(document.getElementById("phonTD").value || 0)
+    );
+
+    let grammarPhonetics = (grammar + phonetics) / 2;
+
+    // Literature
+    let literature = average(
+        parseFloat(document.getElementById("litExam").value || 0),
+        parseFloat(document.getElementById("litTD").value || 0)
+    );
+
+    // Civ
+    let civ = average(
+        parseFloat(document.getElementById("civExam").value || 0),
+        parseFloat(document.getElementById("civTD").value || 0)
+    );
+
+    // Français
+    let french = parseFloat(document.getElementById("fr").value || 0);
+
+    // المعاملات الثابتة
+    let total =
+        (writingOral * 2) +
+        (studyGroup * 2) +
+        (grammarPhonetics * 2) +
+        (literature * 1) +
+        (civ * 2) +
+        (french * 1);
+
+    let coefficients = 10;
+
+    let finalAverage = total / coefficients;
+
+    document.getElementById("result").innerHTML = `
+        <h2>النتائج</h2>
+
+        <p>Writing + Oral = ${writingOral.toFixed(2)}</p>
+
+        <p>Study Skills + Reading + Digital = ${studyGroup.toFixed(2)}</p>
+
+        <p>Grammar + Phonetics = ${grammarPhonetics.toFixed(2)}</p>
+
+        <p>Literature = ${literature.toFixed(2)}</p>
+
+        <p>Civ = ${civ.toFixed(2)}</p>
+
+        <p>Français = ${french.toFixed(2)}</p>
+
+        <hr>
+
+        <h2>المعدل النهائي = ${finalAverage.toFixed(2)} / 20</h2>
+    `;
+}
+
+</script>
+
+</body>
+</html>
